@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from repositories import Sessions_repository
 
-# Определяем папку out в корне проекта (рядом с src)
+# Определяем папку out в корне проекта берем полный путь к текущему файлу export_service.py и поднимается на уровень вверх из сервера в src в Data-Cinema
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = BASE_DIR / "out"
 
@@ -31,7 +31,7 @@ def _flatten_dict(data: dict, parent_key: str = '', sep: str = '_') -> dict:
     return dict(items)
 
 def export_all_formats():
-    """Выгружает данные из БД и создает 4 файла в папке out."""
+    """Выгружает данные из базы данных и создает 4 файла в папке out."""
     # 1. Автоматически создаем папку out, если её нет
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     

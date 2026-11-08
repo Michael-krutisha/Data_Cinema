@@ -81,7 +81,7 @@ def get_all_for_export() -> list[dict]:
 
     result = []
     for r in rows:
-        # Собираем красивую вложенную структуру (словарь внутри словаря)
+        # Собираем красивую вложенную структуру для файового экспорта 
         session_dict = {
             "session_id": r[0],
             "date_time": r[1],
