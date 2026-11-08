@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sessions>
+    <session>
+        <session_id>2</session_id>
+        <date_time>2026-11-01 21:00</date_time>
+        <movie>
+            <movie_id>2</movie_id>
+            <title>Начало</title>
+            <genre>Триллер / Фантастика</genre>
+            <duration>148</duration>
+            <age_rating>12+</age_rating>
+        </movie>
+        <hall>
+            <hall_id>1</hall_id>
+            <name>Красный зал</name>
+            <rows_count>10</rows_count>
+            <seats_per_row>12</seats_per_row>
+        </hall>
+    </session>
+    <session>
+        <session_id>8</session_id>
+        <date_time>2026-12-24 19:00</date_time>
+        <movie>
+            <movie_id>6</movie_id>
+            <title>Дрыга</title>
+            <genre>Романтика</genre>
+            <duration>180</duration>
+            <age_rating>0+</age_rating>
+        </movie>
+        <hall>
+            <hall_id>3</hall_id>
+            <name>VIP-зал</name>
+            <rows_count>5</rows_count>
+            <seats_per_row>6</seats_per_row>
+        </hall>
+    </session>
+    <session>
+        <session_id>9</session_id>
+        <date_time>2027-12-23 13:00</date_time>
+        <movie>
+            <movie_id>2</movie_id>
+            <title>Начало</title>
+            <genre>Триллер / Фантастика</genre>
+            <duration>148</duration>
+            <age_rating>12+</age_rating>
+        </movie>
+        <hall>
+            <hall_id>3</hall_id>
+            <name>VIP-зал</name>
+            <rows_count>5</rows_count>
+            <seats_per_row>6</seats_per_row>
+        </hall>
+    </session>
+</sessions>

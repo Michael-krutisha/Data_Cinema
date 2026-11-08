@@ -1,6 +1,6 @@
 # подключение проверки 
 # подключения репозитория с билетами 
-from services import auth_service, cinema_service
+from services import auth_service, cinema_service, export_service
 from repositories import Tickets_repository
 
 # действия которые будут выполняться в терминале и чтобы после одного действия не выключалась программа
@@ -72,6 +72,7 @@ def admin_menu(user):
         print("2. Управление сеансами")
         print("3. Управление залами")
         print("4. Просмотр учета (Статистика продаж)")
+        print("5. Экспорт данных БД (JSON, CSV, XML, YAML)")
         print("0. Выйти")
         
         choice = input("Действие: ")
@@ -206,6 +207,13 @@ def admin_menu(user):
             print(f" Общая выручка системы:   {stats['total_revenue']} руб.")
             print("=============================================")
             input("\nНажмите Enter, чтобы вернуться в меню...")
+        
+        # 5 экспорт данных 
+        elif choice == "5":
+            folder_path = export_service.export_all_formats()
+            print(f"\n[Успех] Данные успешно экспортированы в папку:\n{folder_path}")
+            print("Созданы файлы: data.json, data.csv, data.xml, data.yaml")
+
 
         # 0. выход из системы
         elif choice == "0":

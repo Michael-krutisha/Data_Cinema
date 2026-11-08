@@ -1,0 +1,4 @@
+﻿session_id;date_time;movie_movie_id;movie_title;movie_genre;movie_duration;movie_age_rating;hall_hall_id;hall_name;hall_rows_count;hall_seats_per_row
+2;2026-11-01 21:00;2;Начало;Триллер / Фантастика;148;12+;1;Красный зал;10;12
+8;2026-12-24 19:00;6;Дрыга;Романтика;180;0+;3;VIP-зал;5;6
+9;2027-12-23 13:00;2;Начало;Триллер / Фантастика;148;12+;3;VIP-зал;5;6

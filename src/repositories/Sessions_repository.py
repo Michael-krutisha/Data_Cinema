@@ -63,3 +63,41 @@ def get_by_id(session_id: int) -> Session | None:
         row = cur.fetchone()
         return Session(*row) if row else None
 
+def get_all_for_export() -> list[dict]:
+    """Возвращает полные данные по сеансам со вложенными объектами фильма и зала."""
+    query = """
+        SELECT 
+            s.session_id, s.date_time,
+            m.movie_id, m.title, m.genre, m.duration, m.age_rating,
+            h.hall_id, h.name, h.rows_count, h.seats_per_row
+        FROM Sessions s
+        JOIN Movies m ON s.movie_id = m.movie_id
+        JOIN Halls h ON s.hall_id = h.hall_id
+    """
+    with get_connection() as conn:
+        cur = conn.cursor()
+        cur.execute(query)
+        rows = cur.fetchall()
+
+    result = []
+    for r in rows:
+        # Собираем красивую вложенную структуру (словарь внутри словаря)
+        session_dict = {
+            "session_id": r[0],
+            "date_time": r[1],
+            "movie": {
+                "movie_id": r[2],
+                "title": r[3],
+                "genre": r[4],
+                "duration": r[5],
+                "age_rating": r[6]
+            },
+            "hall": {
+                "hall_id": r[7],
+                "name": r[8],
+                "rows_count": r[9],
+                "seats_per_row": r[10]
+            }
+        }
+        result.append(session_dict)
+    return result
