@@ -51,4 +51,21 @@
             <seats_per_row>6</seats_per_row>
         </hall>
     </session>
+    <session>
+        <session_id>10</session_id>
+        <date_time>2027-11-01 18:00</date_time>
+        <movie>
+            <movie_id>8</movie_id>
+            <title>Пенал</title>
+            <genre>Фантастика</genre>
+            <duration>50</duration>
+            <age_rating>0+</age_rating>
+        </movie>
+        <hall>
+            <hall_id>5</hall_id>
+            <name>Любовь</name>
+            <rows_count>1</rows_count>
+            <seats_per_row>2</seats_per_row>
+        </hall>
+    </session>
 </sessions>
