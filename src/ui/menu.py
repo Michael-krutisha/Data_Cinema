@@ -270,12 +270,18 @@ def client_menu(user):
                         Tickets_repository.create(session_id, user.user_id, 450, row, seat, True)
                         print("\nФиксация продажи и выдача электронного билета!")
                         break
+                    elif pay_choice == "0":
+                        print("\nОплата отменена.")
+                        break
                     print("\nОплата не прошла!")
             except Exception as e:
                 print(f"Ошибка: {e}")
         elif choice == "2":
             tickets = Tickets_repository.get_by_user(user.user_id)
             for t in tickets:
-                print(f"Билет №{t.ticket_id} | Фильм: {t.movie_title} | Ряд {t.row_number}, Место {t.seat_number}")
+                print(
+                    f"Билет №{t.ticket_id} | Фильм: {t.movie_title} | "
+                    f"Время: {t.date_time} | Ряд {t.row_number}, Место {t.seat_number}"
+                )
         elif choice == "0":
             break
