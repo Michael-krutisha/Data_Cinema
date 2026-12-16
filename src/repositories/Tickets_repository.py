@@ -12,15 +12,17 @@ def create(session_id: int, user_id: int, price: int, row: int, seat: int, statu
     conn.commit()
     conn.close()
 
-# Получение билетов конкретного пользователя с деталями сеанса и фильма
+# Получение билетов конкретного пользователя с деталями сеанса, фильма и зала
 def get_by_user(user_id: int) -> list[Ticket]:
     conn = get_connection()
     cur = conn.cursor()
     cur.execute("""
-        SELECT t.ticket_id, t.session_id, t.user_id, t.ticket_price, t.row_number, t.seat_number, t.payment_status, m.title, s.date_time
+        SELECT t.ticket_id, t.session_id, t.user_id, t.ticket_price, t.row_number, t.seat_number,
+               t.payment_status, m.title, s.date_time, h.name AS hall_name
         FROM Tickets t
         JOIN Sessions s ON t.session_id = s.session_id
         JOIN Movies m ON s.movie_id = m.movie_id
+        LEFT JOIN Halls h ON s.hall_id = h.hall_id
         WHERE t.user_id = ?
     """, (user_id,))
     rows = cur.fetchall()
@@ -31,6 +33,7 @@ def get_by_user(user_id: int) -> list[Ticket]:
         t = Ticket(r[0], r[1], r[2], r[3], r[4], r[5], bool(r[6]))
         t.movie_title = r[7]
         t.date_time = r[8]
+        t.hall_name = r[9]
         tickets.append(t)
     return tickets
 

@@ -224,6 +224,58 @@ def admin_menu(user):
 
 
 
+def choose_seat(sessions):
+    sessions_by_id = {s.session_id: s for s in sessions}
+    while True:
+        try:
+            session_id = int(input("\nВведите ID сеанса из афиши (0 — назад): "))
+        except ValueError:
+            print("Введите ID сеанса числом.")
+            continue
+        if session_id == 0:
+            return None
+        session = sessions_by_id.get(session_id)
+        if session is not None:
+            break
+        ids = ", ".join(map(str, sessions_by_id))
+        print(f"Сеанса №{session_id} нет в афише. Доступные ID сеансов: {ids}.")
+
+    print(f"Сеанс №{session_id} | Фильм: {session.movie_title} | Зал: {session.hall_name}")
+    rows, seats = session.rows_count, session.seats_per_row
+    if not rows or not seats or rows < 1 or seats < 1:
+        print("Для этого зала не настроены ряды и места.")
+        return None
+
+    while True:
+        taken = sorted(cinema_service.get_taken_seats(session_id))
+        if taken:
+            print("Занятые места (ряд, место):", ", ".join(map(str, taken)))
+        else:
+            print("Занятых мест нет.")
+
+        try:
+            row = int(input(f"Введите ряд (1–{rows}, 0 — назад): "))
+            if row == 0:
+                return None
+            if not 1 <= row <= rows:
+                print(f"Такого ряда нет. Выберите ряд от 1 до {rows}.")
+                continue
+            seat = int(input(f"Введите место (1–{seats}): "))
+            if not 1 <= seat <= seats:
+                print(f"Такого места нет. Выберите место от 1 до {seats}.")
+                continue
+        except ValueError:
+            print("Введите номер целым числом.")
+            continue
+
+        if cinema_service.check_seat_available(session_id, row, seat):
+            return session_id, row, seat
+        if (row, seat) not in cinema_service.get_taken_seats(session_id):
+            print("Сеанс или зал изменился. Откройте афишу заново.")
+            return None
+        print(f"Ряд {row}, место {seat} уже занято. Выберите другое место.")
+
+
 # если пользователь зашел, то спрашивает посмотреть афишу или посмотреть билеты которые уже куплены. Далее если афиша, то выбор сеанса(какой именно фильм и какой время и какое ограниченние по возрасту)
 # далее когда выбрали сеанс, то автоматически переносимся в зал в котором проходи фильм. В нем выбираем ряд и место. Проверка на занятость.
 # оплата билета 1 (оплата успшено)
@@ -251,17 +303,11 @@ def client_menu(user):
                 )
                 
             try:
-                session_id = int(input("\nВведите ID выбранного сеанса: "))
-                while True:
-                    taken = cinema_service.get_taken_seats(session_id)
-                    print(f"Занятые места (Ряд, Место): {taken}")
-                    row = int(input("Введите ряд: "))
-                    seat = int(input("Введите место: "))
-                    
-                    if cinema_service.check_seat_available(session_id, row, seat):
-                        break
-                    print("\nМесто занято! Возврат к выбору места.")
-                
+                selection = choose_seat(sessions)
+                if selection is None:
+                    continue
+                session_id, row, seat = selection
+
                 print(f"\nЗаказ оформлен. СЕАНС №{session_id}, РЯД {row}, МЕСТО {seat}.")
                 while True:
                     print("\n--- Оплата билета ---")
@@ -281,7 +327,8 @@ def client_menu(user):
             for t in tickets:
                 print(
                     f"Билет №{t.ticket_id} | Фильм: {t.movie_title} | "
-                    f"Время: {t.date_time} | Ряд {t.row_number}, Место {t.seat_number}"
+                    f"Время: {t.date_time} | Зал: {t.hall_name or 'не указан'} | "
+                    f"Ряд {t.row_number}, Место {t.seat_number}"
                 )
         elif choice == "0":
             break

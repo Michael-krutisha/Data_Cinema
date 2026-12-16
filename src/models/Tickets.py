@@ -12,3 +12,4 @@ class Ticket:
     
     movie_title: str | None = None  
     date_time: str | None = None
+    hall_name: str | None = None
